@@ -82,5 +82,5 @@ gunzip clarknet_aug28.gz
 - [x] **버그 하나 더** — `auth.py`의 회원가입·로그인 요청에 `X-Client-IP`가 빠져 있어서, 여러 세션의 로그인 시도가 전부 같은 접속 IP로 보였다. api-defense-lab 독립 평가 중 20명이 한 IP로 뭉쳐 "BOLA 의심"으로 차단되면서 발견 — 세션별 IP를 넘기도록 고치고, 고친 뒤 20명·100건·오탐 0건으로 재확인했다 ([결과](docs/results/api-defense-lab-independent-eval_2026-11-25.md))
 - [ ] HMAC·API 키 같은 다른 인증 방식도 지원 (위 발견 뒤 우선순위 내림 — 경로 변수부터)
 - [ ] 쓰기 상태도 실제 전송 — 명세의 요청 본문 스키마에서 최소한의 유효 payload를 자동 생성
-- [ ] `priors.py`의 손으로 정한 전이확률을 `markov_mixture.py`(EM)로 실측 라벨링 트래픽에서 다시 학습
+- [~] `priors.py`의 손으로 정한 전이확률을 `markov_mixture.py`(EM)로 실측 라벨링 트래픽에서 다시 학습 — **에이전트 쪽은 완료**(로컬 LLM 에이전트 64세션 · 전이 1,145건: 학습한 마르코프가 균등 · 빈도 기준을 크게 이김, 단 EM 혼합 2 · 3 유형은 1유형보다 낫지 않아 숨은 유형 근거 없음, [결과](docs/results/agent_transitions_em_2026-11-30.md)). **사람 쪽은 실측 라벨링 데이터가 없어 아직**(합성으로 EM 을 돌리면 순환)
 - [x] 꼬리가 두꺼운 이유 확인 — 세션 경계(GAP_S)를 60초~2시간으로 바꿔 가며 분석한 결과, **몸통(중앙값 4~5초, sigma 1.0~1.2)은 안정적이고 꼬리는 GAP_S 에 거의 비례해 늘어난다**(꼬리 초과율 1.4배 → 27.5배). 이 데이터로는 "진짜 다른 분포"라고 말할 근거가 없다. [docs/results/gap_sensitivity_2026-11-30.md](docs/results/gap_sensitivity_2026-11-30.md)
