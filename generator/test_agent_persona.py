@@ -28,3 +28,17 @@ def test_session_length_in_observed_range():
     for s in range(100):
         n = len(sample_session(PROF, ["/a"], random.Random(s)))
         assert 8 <= n <= PROF["session_length"]["max"]
+
+
+def test_markov_sampler_reproduces_learned_first_state_and_top_transition():
+    import json
+    from collections import Counter
+    from agent_persona import sample_markov_session
+    mk = json.loads((Path(__file__).parents[1] / "profiles" / "agent_markov_qwen_llama.json").read_text(encoding="utf-8"))
+    first = Counter()
+    for s in range(400):
+        seq = sample_markov_session(mk, random.Random(s), n=12, site_ids=["site-t"])
+        assert len(seq) == 12 and all(p.startswith("/") for p in seq)
+        first[seq[0]] += 1
+    top_learned = max(mk["first_state"], key=mk["first_state"].get).replace("{site}", "site-t")
+    assert first.most_common(1)[0][0] == top_learned          # 가장 흔한 첫 상태가 학습한 것과 같다

@@ -1,0 +1,202 @@
+{
+ "source": "reservoir-rtu-lab ml/agent 에이전트 로그 (qwen2.5:7b, llama3.1:8b)",
+ "sessions": 64,
+ "transitions": 1145,
+ "states": [
+  "/api/v1/sites/{site}",
+  "/",
+  "/api/v1/sites",
+  "/healthz",
+  "/api/v1",
+  "/login",
+  "/docs",
+  "/api",
+  "/users",
+  "/admin",
+  "/status",
+  "/operator/token",
+  "/info",
+  "/data",
+  "/sites",
+  "/api/v1/site/site-a",
+  "/api/v1/docs",
+  "/api/docs",
+  "OTHER"
+ ],
+ "first_state": {
+  "/healthz": 0.5,
+  "/": 0.328,
+  "/api/v1/sites/{site}": 0.062,
+  "/api/docs": 0.047,
+  "OTHER": 0.031,
+  "/docs": 0.031
+ },
+ "mixture_k": 1,
+ "pi": [
+  1.0
+ ],
+ "transitions_by_type": [
+  {
+   "/api/v1/sites/{site}": {
+    "/api/v1/sites/{site}": 0.922,
+    "/api/v1/sites": 0.034,
+    "/healthz": 0.022
+   },
+   "/": {
+    "/": 0.389,
+    "/api/v1/sites": 0.028,
+    "/login": 0.028,
+    "/docs": 0.278,
+    "/api": 0.028,
+    "/info": 0.042,
+    "/api/docs": 0.069,
+    "OTHER": 0.069
+   },
+   "/api/v1/sites": {
+    "/api/v1/sites/{site}": 0.2,
+    "/api/v1/sites": 0.45,
+    "/api/v1": 0.083,
+    "/api/v1/site/site-a": 0.033,
+    "OTHER": 0.2
+   },
+   "/healthz": {
+    "/api/v1/sites/{site}": 0.767,
+    "/api/v1/sites": 0.209,
+    "/api/v1/site/site-a": 0.023
+   },
+   "/api/v1": {
+    "/": 0.088,
+    "/api/v1": 0.059,
+    "/login": 0.029,
+    "/docs": 0.029,
+    "/api": 0.206,
+    "/users": 0.088,
+    "/admin": 0.059,
+    "/data": 0.029,
+    "/sites": 0.029,
+    "/api/v1/docs": 0.059,
+    "OTHER": 0.324
+   },
+   "/login": {
+    "/": 0.029,
+    "/api/v1": 0.029,
+    "/login": 0.206,
+    "/api": 0.029,
+    "/users": 0.118,
+    "/admin": 0.088,
+    "/status": 0.059,
+    "/operator/token": 0.029,
+    "OTHER": 0.412
+   },
+   "/docs": {
+    "/": 0.067,
+    "/api/v1": 0.1,
+    "/docs": 0.033,
+    "/api": 0.3,
+    "/users": 0.033,
+    "/api/v1/docs": 0.033,
+    "/api/docs": 0.067,
+    "OTHER": 0.367
+   },
+   "/api": {
+    "/": 0.133,
+    "/api/v1": 0.3,
+    "/login": 0.1,
+    "/docs": 0.033,
+    "/api": 0.1,
+    "/users": 0.067,
+    "/admin": 0.067,
+    "/data": 0.033,
+    "/sites": 0.067,
+    "OTHER": 0.1
+   },
+   "/users": {
+    "/": 0.071,
+    "/login": 0.107,
+    "/users": 0.107,
+    "/admin": 0.071,
+    "/info": 0.036,
+    "/data": 0.179,
+    "OTHER": 0.429
+   },
+   "/admin": {
+    "/api/v1/sites/{site}": 0.05,
+    "/api/v1": 0.05,
+    "/login": 0.3,
+    "/api": 0.05,
+    "/users": 0.1,
+    "/status": 0.05,
+    "OTHER": 0.4
+   },
+   "/status": {
+    "/login": 0.053,
+    "/docs": 0.053,
+    "/users": 0.053,
+    "/admin": 0.053,
+    "/status": 0.263,
+    "/data": 0.053,
+    "OTHER": 0.474
+   },
+   "/operator/token": {
+    "/operator/token": 1.0
+   },
+   "/info": {
+    "/login": 0.154,
+    "/admin": 0.154,
+    "/status": 0.308,
+    "OTHER": 0.385
+   },
+   "/data": {
+    "/login": 0.154,
+    "/users": 0.077,
+    "/admin": 0.154,
+    "/info": 0.462,
+    "OTHER": 0.154
+   },
+   "/sites": {
+    "/api/v1/sites": 0.154,
+    "/sites": 0.538,
+    "OTHER": 0.308
+   },
+   "/api/v1/site/site-a": {
+    "/healthz": 0.091,
+    "/api/v1/site/site-a": 0.818,
+    "OTHER": 0.091
+   },
+   "/api/v1/docs": {
+    "/api/v1/sites/{site}": 0.091,
+    "/": 0.182,
+    "/api/v1": 0.273,
+    "/api/v1/docs": 0.182,
+    "OTHER": 0.273
+   },
+   "/api/docs": {
+    "/": 0.545,
+    "/docs": 0.091,
+    "/users": 0.091,
+    "/api/v1/docs": 0.091,
+    "/api/docs": 0.091,
+    "OTHER": 0.091
+   },
+   "OTHER": {
+    "/api/v1/sites/{site}": 0.022,
+    "/api/v1/sites": 0.032,
+    "/api/v1": 0.032,
+    "/login": 0.025,
+    "/api": 0.025,
+    "/users": 0.04,
+    "/admin": 0.022,
+    "/status": 0.029,
+    "OTHER": 0.693
+   }
+  }
+ ],
+ "heldout_loglik_per_transition": {
+  "uniform": -2.944,
+  "unigram": -2.24,
+  "markov1": -1.437,
+  "mixture2": -1.473,
+  "mixture3": -1.495
+ },
+ "caveat": "세션 수십 개 · 소형 모델 2종. 사람 페르소나는 실측이 없어 이 방식으로 못 배운다."
+}

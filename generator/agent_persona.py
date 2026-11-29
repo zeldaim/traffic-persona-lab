@@ -43,6 +43,28 @@ def sample_session(profile: dict, valid_paths: list[str], rng: random.Random, to
     return seq
 
 
+def sample_markov_session(markov: dict, rng: random.Random, n: int | None = None, site_ids: list[str] | None = None) -> list[str]:
+    """학습한 경로 전이확률(profiles/agent_markov_*.json)로 경로 순서를 만든다. 상태는 정규화된 경로 템플릿({site} · {id})이라 채워서 돌려준다.
+    간격은 sample_session 의 로그정규를 따로 쓴다. 유형이 여럿(mixture_k > 1)이면 유형 비율로 하나를 고른다."""
+    site_ids = site_ids or ["site-a", "site-t"]
+    k = markov["mixture_k"]
+    j = rng.choices(range(k), markov["pi"])[0] if k > 1 else 0
+    trans = markov["transitions_by_type"][j]
+    first = markov["first_state"]
+    cur = rng.choices(list(first), list(first.values()))[0]
+    n = n or 16
+    seq = [cur]
+    for _ in range(n - 1):
+        row = trans.get(cur)
+        cur = rng.choices(list(row), list(row.values()))[0] if row else rng.choices(list(first), list(first.values()))[0]
+        seq.append(cur)
+    out = []
+    for st in seq:
+        st = st.replace("{site}", rng.choice(site_ids)).replace("{id}", str(rng.randint(1, 9)))
+        out.append("/" if st == "OTHER" else st)                    # 어휘 밖(OTHER)은 루트로 대신한다
+    return out
+
+
 if __name__ == "__main__":
     import sys
     prof = load_profile(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parents[1] / "profiles" / "agent_profile_qwen7b.json")
