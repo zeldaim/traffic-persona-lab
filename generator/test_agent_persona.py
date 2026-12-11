@@ -42,3 +42,22 @@ def test_markov_sampler_reproduces_learned_first_state_and_top_transition():
         first[seq[0]] += 1
     top_learned = max(mk["first_state"], key=mk["first_state"].get).replace("{site}", "site-t")
     assert first.most_common(1)[0][0] == top_learned          # 가장 흔한 첫 상태가 학습한 것과 같다
+
+
+def test_think_time_grows_with_step_as_profiled():
+    """프로필의 think_growth(qwen: 단계당 ln +0.063) 대로 뒤 단계 간격이 커지고, growth_scale=0 이면 커지지 않는다."""
+    import math
+    b = PROF["think_growth"]["b_per_step"]
+
+    def ratio(scale):
+        early, late = [], []
+        for s in range(600):
+            for i, (d, *_) in enumerate(sample_session(PROF, ["/a", "/b"], random.Random(s), growth_scale=scale)):
+                if 1 <= i <= 3:
+                    early.append(d)
+                elif 11 <= i <= 13:
+                    late.append(d)
+        return st.median(late) / st.median(early)
+
+    assert abs(math.log(ratio(1.0)) - 10 * b) < 0.15          # 10단계 차이 → exp(10b) ≈ 1.9배
+    assert abs(math.log(ratio(0.0))) < 0.1
