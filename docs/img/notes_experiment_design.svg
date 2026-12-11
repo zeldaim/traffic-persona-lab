@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="'Malgun Gothic','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif"><title>에이전트 로그 실험 설계와 교란</title><rect width="1000" height="640" fill="#ffffff"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<text x="500" y="30" font-size="17" text-anchor="middle" fill="#1f2937" font-weight="bold">실험 설계: 하니스는 고정, 모델과 프롬프트가 섞여 있다</text>
+<rect x="20" y="60" width="200" height="90" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="120.0" y="92.2" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">하니스 (고정)</text>
+<text x="120.0" y="109.2" font-size="12" text-anchor="middle" fill="#1f2937">agent.py (ollama 도구 호출 루프)</text>
+<text x="120.0" y="126.2" font-size="12" text-anchor="middle" fill="#1f2937">우리가 직접 만든 것 1종</text>
+<rect x="260" y="60" width="250" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="385.0" y="86.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">qwen2.5:7b</text>
+<text x="385.0" y="103.7" font-size="12" text-anchor="middle" fill="#1f2937">44세션 (logs · spec · token 혼합)</text>
+<rect x="260" y="132" width="250" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="385.0" y="158.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">llama3.1:8b</text>
+<text x="385.0" y="175.7" font-size="12" text-anchor="middle" fill="#1f2937">17세션 (s1 · s2 · s3)</text>
+<rect x="260" y="204" width="250" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="385.0" y="230.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">mistral 7b</text>
+<text x="385.0" y="247.7" font-size="12" text-anchor="middle" fill="#1f2937">2세션 (모델 폴드에서 제외)</text>
+<line x1="220" y1="105" x2="258" y2="91" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<line x1="220" y1="105" x2="258" y2="163" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<line x1="220" y1="105" x2="258" y2="235" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="550" y="60" width="180" height="140" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="640.0" y="100.2" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">프롬프트 조건</text>
+<text x="640.0" y="117.2" font-size="12" text-anchor="middle" fill="#1f2937">s1 구조 모름</text>
+<text x="640.0" y="134.2" font-size="12" text-anchor="middle" fill="#1f2937">s2 구조 앎</text>
+<text x="640.0" y="151.2" font-size="12" text-anchor="middle" fill="#1f2937">s3 유효 토큰 보유</text>
+<text x="640.0" y="168.2" font-size="12" text-anchor="middle" fill="#1f2937">(qwen 에서는 일부만)</text>
+<line x1="510" y1="91" x2="548" y2="110" stroke="#1f2937" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<rect x="770" y="60" width="215" height="140" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="877.5" y="108.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">상태 만들기</text>
+<text x="877.5" y="125.7" font-size="12" text-anchor="middle" fill="#1f2937">경로 정규화 -&gt; 상위 18 + OTHER</text>
+<text x="877.5" y="142.7" font-size="12" text-anchor="middle" fill="#1f2937">어휘를 전체 데이터로 고름</text>
+<text x="877.5" y="159.7" font-size="12" text-anchor="middle" fill="#1f2937">(시험 모델 경로가 어휘에 들어감)</text>
+<line x1="730" y1="130" x2="768" y2="130" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="296" font-size="15" text-anchor="start" fill="#1f2937" font-weight="bold">평가 두 가지</text>
+<rect x="20" y="308" width="460" height="112" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="250.0" y="341.55" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">A. 세션 단위 5겹</text>
+<text x="250.0" y="359.55" font-size="13" text-anchor="middle" fill="#1f2937">같은 모델 세션이 학습과 시험에 섞임</text>
+<text x="250.0" y="377.55" font-size="13" text-anchor="middle" fill="#1f2937">-&gt; '이 랩의 이 설정' 안에서의 예측력</text>
+<text x="250.0" y="395.55" font-size="13" text-anchor="middle" fill="#1f2937">persist -1.861 / markov1 -1.436</text>
+<rect x="520" y="308" width="465" height="112" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="752.5" y="341.55" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">B. 모델 단위 (leave-one-model-out)</text>
+<text x="752.5" y="359.55" font-size="13" text-anchor="middle" fill="#1f2937">한 모델을 통째로 시험, 나머지로 학습</text>
+<text x="752.5" y="377.55" font-size="13" text-anchor="middle" fill="#1f2937">-&gt; 모델 효과를 보려는 시험</text>
+<text x="752.5" y="395.55" font-size="13" text-anchor="middle" fill="#1f2937">persist -1.863 / markov1 -1.617</text>
+<rect x="20" y="437" width="965" height="80" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="502.5" y="472.55" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">교란: B 에서 '모델'을 빼면 '프롬프트 조건'과 '학습 세션 수'도 같이 빠진다</text>
+<text x="502.5" y="490.55" font-size="13" text-anchor="middle" fill="#1f2937">qwen 을 빼면 학습은 19세션 뿐 -&gt; 하락이 모델 차이인지 데이터 부족인지 분리 불가</text>
+<rect x="20" y="535" width="965" height="80" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="502.5" y="570.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">오류 2: '기각' 기준을 결과 전에 수치로 못 박지 않았다. 결과는 'persist 보다는 낫다'(지지 쪽)와 '반복 아닌 전이는 우연 이하'(기각 쪽)가 섞였다</text>
+<text x="502.5" y="587.7" font-size="12" text-anchor="middle" fill="#1f2937">-&gt; 결론은 '기각'이 아니라 '지지되지 않음 + 판정 불가'가 맞다 (결과 문서 한계 절)</text>
+</svg>

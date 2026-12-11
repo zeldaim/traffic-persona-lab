@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="'Malgun Gothic','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif"><title>퍼플렉서티 비교</title><rect width="1000" height="470" fill="#ffffff"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<text x="500" y="28" font-size="17" text-anchor="middle" fill="#1f2937" font-weight="bold">다음 요청 예측 퍼플렉서티 (낮을수록 좋음)</text>
+<text x="260" y="62" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="bold">세션 단위 5겹</text>
+<rect x="80" y="95.0" width="70" height="285.0" fill="#9ca3af"/>
+<text x="115" y="89.0" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">19.0</text>
+<text x="115" y="398" font-size="12" text-anchor="middle" fill="#1f2937">uniform</text>
+<rect x="175" y="236.0" width="70" height="144.0" fill="#2563eb"/>
+<text x="210" y="230.0" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">9.6</text>
+<text x="210" y="398" font-size="12" text-anchor="middle" fill="#1f2937">unigram</text>
+<rect x="270" y="284.0" width="70" height="96.0" fill="#d97706"/>
+<text x="305" y="278.0" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">6.4</text>
+<text x="305" y="398" font-size="12" text-anchor="middle" fill="#1f2937">persist</text>
+<rect x="365" y="317.0" width="70" height="63.0" fill="#16a34a"/>
+<text x="400" y="311.0" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">4.2</text>
+<text x="400" y="398" font-size="12" text-anchor="middle" fill="#1f2937">markov1</text>
+<text x="740" y="62" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="bold">모델 단위 (한 모델 제외)</text>
+<rect x="560" y="95.0" width="70" height="285.0" fill="#9ca3af"/>
+<text x="595" y="89.0" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">19.0</text>
+<text x="595" y="398" font-size="12" text-anchor="middle" fill="#1f2937">uniform</text>
+<rect x="655" y="147.5" width="70" height="232.5" fill="#2563eb"/>
+<text x="690" y="141.5" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">15.5</text>
+<text x="690" y="398" font-size="12" text-anchor="middle" fill="#1f2937">unigram</text>
+<rect x="750" y="284.0" width="70" height="96.0" fill="#d97706"/>
+<text x="785" y="278.0" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">6.4</text>
+<text x="785" y="398" font-size="12" text-anchor="middle" fill="#1f2937">persist</text>
+<rect x="845" y="305.0" width="70" height="75.0" fill="#16a34a"/>
+<text x="880" y="299.0" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">5.0</text>
+<text x="880" y="398" font-size="12" text-anchor="middle" fill="#1f2937">markov1</text>
+<line x1="50" y1="380" x2="960" y2="380" stroke="#1f2937"/>
+<rect x="40" y="415" width="920" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="500.0" y="432.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">읽는 법: persist(직전 반복)가 기준선. markov1 은 세션 단위 4.2 대 6.4, 모델 단위 5.0 대 6.4 로 앞서지만 격차가 줄어든다</text>
+<text x="500.0" y="449.7" font-size="12" text-anchor="middle" fill="#1f2937">uniform -&gt; persist 의 큰 하락(19 -&gt; 6.4)은 '반복한다'는 성질이 설명한다. 순서 구조의 몫은 그 다음 한 칸</text>
+</svg>

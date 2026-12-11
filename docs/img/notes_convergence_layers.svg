@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'Malgun Gothic','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif"><title>수렴이 확인된 층과 요청 트래픽을 만드는 층</title><rect width="1000" height="560" fill="#ffffff"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<text x="500" y="32" font-size="17" text-anchor="middle" fill="#1f2937" font-weight="bold">우리가 한 연결: 왼쪽의 '수렴'이 오른쪽(트래픽)을 설명할 것이라고 봤다</text>
+<text x="150" y="70" font-size="14" text-anchor="middle" fill="#16a34a" font-weight="bold">모델 내부 - 수렴이 문헌으로 확인된 층</text>
+<rect x="20" y="85" width="260" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="150.0" y="113.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">어텐션</text>
+<text x="150.0" y="130.7" font-size="12" text-anchor="middle" fill="#1f2937">하이브리드 3:1 · DSA 희소</text>
+<rect x="20" y="165" width="260" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="150.0" y="193.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">잔차 연결</text>
+<text x="150.0" y="210.7" font-size="12" text-anchor="middle" fill="#1f2937">mHC · AttnRes (표준 잔차의 대체안)</text>
+<rect x="20" y="245" width="260" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="150.0" y="273.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">옵티마이저</text>
+<text x="150.0" y="290.7" font-size="12" text-anchor="middle" fill="#1f2937">Muon 계열 (Moonlight · GLM-5 · V4)</text>
+<text x="850" y="70" font-size="14" text-anchor="middle" fill="#dc2626" font-weight="bold">요청 패턴을 만드는 층 - 수렴 근거 없음</text>
+<rect x="720" y="85" width="260" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="850.0" y="113.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">프롬프트 · 지시문</text>
+<text x="850.0" y="130.7" font-size="12" text-anchor="middle" fill="#1f2937">무엇을 하라고 했나 (s1 · s2 · s3)</text>
+<rect x="720" y="165" width="260" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="850.0" y="193.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">하니스 · 도구</text>
+<text x="850.0" y="210.7" font-size="12" text-anchor="middle" fill="#1f2937">agent.py 의 도구 호출 루프, 재시도</text>
+<rect x="720" y="245" width="260" height="66" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="850.0" y="273.7" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold">모델 가중치 · 샘플링</text>
+<text x="850.0" y="290.7" font-size="12" text-anchor="middle" fill="#1f2937">어떤 경로를 고르나 (모델마다 다름)</text>
+<rect x="360" y="405" width="280" height="70" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="500.0" y="435.4" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="bold">HTTP 요청 트래픽</text>
+<text x="500.0" y="454.4" font-size="14" text-anchor="middle" fill="#1f2937">경로 순서 · 간격 · 반복</text>
+<line x1="150" y1="330" x2="380" y2="420" stroke="#9ca3af" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="70" y="395" font-size="12" text-anchor="start" fill="#6b7280">영향 미확인</text>
+<text x="70" y="411" font-size="12" text-anchor="start" fill="#6b7280">(비용 · 안정성 층)</text>
+<line x1="850" y1="321" x2="620" y2="405" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<text x="790" y="390" font-size="12" text-anchor="end" fill="#1f2937" font-weight="bold">직접 결정</text>
+<rect x="340" y="150" width="320" height="110" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="500.0" y="191.55" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">MCP · AGENTS.md (2025-12 AAIF)</text>
+<text x="500.0" y="209.55" font-size="13" text-anchor="middle" fill="#1f2937">도구 연결 방식 · 지시문 형식의 표준</text>
+<text x="500.0" y="227.55" font-size="13" text-anchor="middle" fill="#1f2937">= 인터페이스 수렴, 행동 수렴 아님</text>
+<line x1="660" y1="205" x2="718" y2="205" stroke="#d97706" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="295" font-size="12" text-anchor="middle" fill="#d97706">수렴한 것은 '연결 방식'이지 '무엇을 부르는가'가 아니다</text>
+<rect x="120" y="495" width="760" height="48" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="500.0" y="523.55" font-size="13" text-anchor="middle" fill="#1f2937">오류 1: 왼쪽 층의 수렴을 근거로 오른쪽 층의 결과(에이전트 성향)가 모일 것이라고 봤다 -&gt; 층을 갈라야 했다</text>
+</svg>
